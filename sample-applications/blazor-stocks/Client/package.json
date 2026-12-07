@@ -10,5 +10,8 @@
     "@progress/kendo-theme-meridian": "14.5.0",
     "bootstrap": "^5.0.2",
     "sass": "1.93.2"
+  },
+  "overrides": {
+    "source-map-js": "1.2.4"
   }
 }
