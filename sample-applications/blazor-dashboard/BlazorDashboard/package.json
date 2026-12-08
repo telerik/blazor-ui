@@ -22,6 +22,8 @@
     "minimatch@^5": "5.1.9",
     "picomatch@^2": "2.3.2",
     "postcss-selector-parser@^6": "6.1.6",
-    "source-map-js": "1.2.4"
+    "source-map-js": "1.2.4",
+    "cross-spawn@^7": "7.1.2",
+    "ip-address": "10.7.6"
   }
 }
