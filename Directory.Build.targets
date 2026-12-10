@@ -1,0 +1,7 @@
+<Project>
+  <!-- Pin the transitive dependency until the examples use a patched Telerik UI for Blazor package. -->
+  <ItemGroup Condition="'$(ManagePackageVersionsCentrally)' == 'true'">
+    <PackageReference Include="System.Text.Json"
+                      Condition="'@(PackageReference->WithMetadataValue('Identity', 'Telerik.UI.for.Blazor'))' != '' and '@(PackageReference->WithMetadataValue('Identity', 'System.Text.Json'))' == ''" />
+  </ItemGroup>
+</Project>
