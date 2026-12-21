@@ -1,0 +1,58 @@
+@page "/"
+
+@inject IJSRuntime js
+
+<PageTitle>Home</PageTitle>
+
+<p>Open this page in several browser windows to edit the same content together.</p>
+
+<p>Your username in this browser window is: <strong><code>@Username</code></strong></p>
+
+@* The plugins provider (wwwroot/js/editor-plugins.js) adds y-prosemirror collaboration.
+   The initial Value only seeds the shared document when it is empty. After that, the shared document is the source of truth.
+   The Editor renders after the Username is passed to JavaScript, so that other users see it next to this user's cursor. *@
+@if (IsCollaborationUserSet)
+{
+    <TelerikEditor @bind-Value="@EditorValue"
+                   EditMode="@EditorEditMode.Div"
+                   Plugins="collaborativeEditorPlugins"
+                   Height="300px">
+    </TelerikEditor>
+}
+
+@code {
+    private string EditorValue { get; set; } = "<p>Welcome to the <strong>collaborative</strong> Telerik Blazor Editor!</p>";
+
+    private static readonly string[] Employees = new string[] { "John", "Stephen", "Victor", "Jane", "Mary", "Victoria" };
+
+    // Persisted, so that prerendering and interactive rendering use the same random name.
+    [PersistentState]
+    public string? Username { get; set; }
+
+    private bool IsCollaborationUserSet { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (string.IsNullOrEmpty(Username))
+        {
+            Username = $"{Employees[Random.Shared.Next(0, Employees.Length)]}{Random.Shared.Next(1, 1000)}";
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                await js.InvokeVoidAsync("collaborativeEditor.setUser", Username);
+            }
+            catch (JSDisconnectedException)
+            {
+                return;
+            }
+            IsCollaborationUserSet = true;
+            StateHasChanged();
+        }
+    }
+}
