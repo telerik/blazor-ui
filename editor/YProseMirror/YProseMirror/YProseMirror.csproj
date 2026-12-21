@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Telerik.UI.for.Blazor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="package.json;package-lock.json" CopyToPublishDirectory="Never" />
+    <EditorScriptsSource Include="EditorScripts/**/*;package.json" />
+  </ItemGroup>
+
+  <!-- Builds wwwroot/js/yprosemirror.bundle.js (y-prosemirror + yjs) from EditorScripts/ when the sources change. -->
+  <Target Name="BuildYProseMirrorBundle" BeforeTargets="AssignTargetPaths" Inputs="@(EditorScriptsSource)" Outputs="wwwroot/js/yprosemirror.bundle.js">
+    <Exec Command="npm ci" Condition="!Exists('node_modules')" />
+    <Exec Command="npm run build" />
+    <ItemGroup>
+      <Content Include="wwwroot/js/yprosemirror.bundle.js;wwwroot/js/yprosemirror.bundle.js.map" Exclude="@(Content)" />
+    </ItemGroup>
+  </Target>
+
+</Project>
